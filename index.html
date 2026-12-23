@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#173a55">
+  <title>资产共享平台</title>
+  <link rel="stylesheet" href="styles.css?v=shared-v9">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark cnpc-mark" aria-hidden="true"><img src="cnpc-logo.png" alt="中国石油"></div>
+        <div class="brand-copy"><strong>资产共享平台</strong><small>中国石油 · 盘活存量 · 共享增效</small></div>
+      </div>
+      <div class="module-switch" aria-label="业务单元"><button class="module-switch-item active" data-page="assets"><span>资产管理</span><small>闲置资产共享</small></button><button class="module-switch-item" data-page="goods"><span>非油管理</span><small>滞销商品调拨</small></button></div>
+      <div class="topbar-right">
+        <span class="environment-tag"><i></i> 共享数据试验版</span>
+        <button class="icon-button" id="noticeButton" aria-label="待办审批" title="待办审批"><svg viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg><b class="notice-count" id="noticeCount" style="display:none">0</b></button>
+        <div class="user-chip"><span class="avatar">试</span><span><strong>试验用户</strong><small>演示环境</small></span><span class="chevron">⌄</span></div>
+      </div>
+    </header>
+
+    <aside class="sidebar">
+      <div class="sidebar-caption">业务导航</div>
+      <nav id="mainNav" aria-label="主导航">
+        <button class="nav-item active" data-page="home" title="工作台"><span class="nav-icon">⌂</span><span>工作台</span></button>
+        <div class="nav-section-label asset-nav">资产管理</div>
+        <button class="nav-item asset-nav" data-page="assets" title="资产信息浏览"><span class="nav-icon">▤</span><span>资产信息浏览</span><span class="nav-count" id="assetNavCount">0</span></button>
+        <button class="nav-item asset-nav" data-page="assetDemands" title="资产需求发布"><span class="nav-icon">◇</span><span>资产需求发布</span><span class="nav-count" id="assetDemandNavCount">0</span></button>
+        <button class="nav-item asset-nav" data-page="entry" title="资产信息录入"><span class="nav-icon">＋</span><span>资产信息录入</span></button>
+        <button class="nav-item asset-nav" data-page="requests" title="资产调拨申请"><span class="nav-icon">⇄</span><span>资产调拨申请</span><span class="nav-count" id="requestNavCount">0</span></button>
+        <button class="nav-item asset-nav" data-page="approvals" title="审批决策"><span class="nav-icon">✓</span><span>审批决策</span><span class="nav-count alert-count" id="approvalNavCount">0</span></button>
+        <div class="nav-section-label nonoil-label goods-nav">非油商品调拨</div>
+        <button class="nav-item goods-nav" data-page="goods" title="滞销商品台账"><span class="nav-icon">▧</span><span>滞销商品台账</span><span class="nav-count" id="goodsNavCount">0</span></button>
+        <button class="nav-item goods-nav" data-page="goodsEntry" title="录入滞销商品"><span class="nav-icon">＋</span><span>录入 / 批量导入</span></button>
+        <button class="nav-item goods-nav" data-page="goodsDemands" title="站点需求发布"><span class="nav-icon">◇</span><span>站点需求发布</span><span class="nav-count" id="goodsDemandNavCount">0</span></button>
+        <button class="nav-item goods-nav" data-page="goodsRequests" title="商品调拨申请"><span class="nav-icon">⇄</span><span>商品调拨申请</span><span class="nav-count" id="goodsRequestNavCount">0</span></button>
+        <button class="nav-item goods-nav" data-page="goodsApprovals" title="商品调拨审批"><span class="nav-icon">✓</span><span>调拨审批</span><span class="nav-count alert-count" id="goodsApprovalNavCount">0</span></button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="help-card"><div class="help-icon">i</div><strong>业务提示</strong><p>新增采购前，请先查询可调剂资产。</p><button data-page="assets">前往资产库 <span>→</span></button></div>
+        <div class="side-foot">资产共享 · 规范流转 · 全程留痕</div>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <div class="trial-notice"><strong>公开试验环境</strong><span>此页面由访问者共同查看和编辑同一套演示数据，请勿录入真实资产、人员或业务信息。</span></div>
+      <div class="main-topline"><div class="breadcrumbs"><span>资产共享平台</span><b>/</b><strong id="breadcrumbCurrent">工作台</strong></div><div class="today-label" id="todayLabel"></div></div>
+      <div id="pageContent" class="page-content"></div>
+      <footer class="page-footer"><span>资产共享平台 · 中国石油</span><span>共享数据试验版 · 演示信息仅供测试</span></footer>
+    </main>
+  </div>
+
+  <div class="modal-backdrop hidden" id="modalBackdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <section class="modal-card" id="modalCard"></section>
+  </div>
+  <div class="toast-region" id="toastRegion" aria-live="polite"></div>
+  <script src="app.js?v=shared-v9"></script>
+</body>
+</html>
